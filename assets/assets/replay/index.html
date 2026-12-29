@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- What the page may reach: itself, and the hosts of NetworkHost that serve
+     maps. The network guard holds this list to that one. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://api.maptiler.com; connect-src 'self' https://tiles.openfreemap.org https://tiles.mapterhorn.com https://api.maptiler.com">
+<title>Replay</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+@font-face { font-family: Geist; font-weight: 400; src: url(fonts/Geist-Regular.ttf); }
+@font-face { font-family: Geist; font-weight: 600; src: url(fonts/Geist-SemiBold.ttf); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#land, #over { position: absolute; inset: 0; width: 100%; height: 100%; }
+#logo { position: absolute; right: 16px; bottom: 10px; height: 20px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="land"></div><canvas id="over"></canvas><img id="logo" alt="MapTiler" hidden></div>
+<script type="module" src="replay.js"></script>
+</body>
+</html>
